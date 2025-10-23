@@ -76,3 +76,34 @@ public class Compare {
         }
     }
 }
+
+// Sample op
+// ------------10000 elements---------------
+
+// ArrayList insert 10000 items: 2440800 ns
+// LinkedList insert 10000 items: 1810400 ns
+
+// ArrayList delete 10000 items: 1118400 ns
+// LinkedList delete 10000 items: 1859200 ns
+
+
+// ------------50000 elements---------------
+
+// ArrayList insert 50000 items: 4945000 ns
+// LinkedList insert 50000 items: 4270800 ns
+
+// ArrayList delete 50000 items: 2028500 ns
+// LinkedList delete 50000 items: 1865500 ns
+
+
+// ------------100000 elements---------------
+
+// ArrayList insert 100000 items: 5725500 ns
+// LinkedList insert 100000 items: 5205000 ns
+
+// ArrayList delete 100000 items: 591600 ns
+// LinkedList delete 100000 items: 1921000 ns
+
+
+
+
