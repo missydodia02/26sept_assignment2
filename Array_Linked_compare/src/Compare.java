@@ -4,19 +4,18 @@ import java.util.LinkedList;
 
 class A {
 
-    // method to test ArrayList insertion
+    // ArrayList insertion
     void showArrayInsert(int n) {
         ArrayList<Integer> list = new ArrayList<>();
-        long start = System.nanoTime(); // time before insert
+        long start = System.nanoTime();
         for (int i = 0; i < n; i++) {
-            list.add(i); // insert element at end
+            list.add(i);
         }
-        long end = System.nanoTime();   // time after insert
+        long end = System.nanoTime();
         System.out.println("ArrayList insert " + n + " items: " + (end - start) + " ns");
-        
     }
 
-    // method to test LinkedList insertion
+    //LinkedList insertion
     void showLinkedInsert(int n) {
         LinkedList<Integer> list = new LinkedList<>();
         long start = System.nanoTime();
@@ -27,21 +26,53 @@ class A {
         System.out.println("LinkedList insert " + n + " items: " + (end - start) + " ns");
         System.out.println();
     }
+
+    // ArrayList deletion
+    void showArrayDelete(int n) {
+        ArrayList<Integer> list = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            list.add(i);
+        }
+        long start = System.nanoTime();
+        for (int i = n - 1; i >= 0; i--) {
+            list.remove(i);
+        }
+        long end = System.nanoTime();
+        System.out.println("ArrayList delete " + n + " items: " + (end - start) + " ns");
+    }
+
+    //  LinkedList deletion
+    void showLinkedDelete(int n) {
+        LinkedList<Integer> list = new LinkedList<>();
+        for (int i = 0; i < n; i++) {
+            list.add(i);
+        }
+        long start = System.nanoTime();
+        for (int i = n - 1; i >= 0; i--) {
+            list.remove(i);
+        }
+        long end = System.nanoTime();
+        System.out.println("LinkedList delete " + n + " items: " + (end - start) + " ns");
+        System.out.println();
+        System.out.println();
+    }
 }
 
 public class Compare {
     public static void main(String[] args) {
-        A a1 = new A(); // create object of class A
+        A a1 = new A();
 
-        // test with 10k, 50k, 100k
-        a1.showArrayInsert(10000);
-        a1.showLinkedInsert(10000);
+        int[] sizes = {10000, 50000, 100000};
 
-        a1.showArrayInsert(50000);
-        a1.showLinkedInsert(50000);
-
-        a1.showArrayInsert(100000);
-        a1.showLinkedInsert(100000);
+        for (int i = 0; i < sizes.length; i++) {
+            int n = sizes[i];
+            System.out.println("------------"+ n + " elements---------------");
+            System.out.println();
+            a1.showArrayInsert(n);
+            a1.showLinkedInsert(n);
+            a1.showArrayDelete(n);
+            a1.showLinkedDelete(n);
+            
+        }
     }
 }
-
