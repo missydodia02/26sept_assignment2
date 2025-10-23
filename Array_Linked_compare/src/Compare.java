@@ -1,4 +1,8 @@
-
+// Adding elements at the end and Deleting elements from the end
+// So ------
+// Insertion → ArrayList faster
+// Deletion → LinkedList faster
+    
 import java.util.ArrayList;
 import java.util.LinkedList;
 
@@ -103,6 +107,7 @@ public class Compare {
 
 // ArrayList delete 100000 items: 591600 ns
 // LinkedList delete 100000 items: 1921000 ns
+
 
 
 
